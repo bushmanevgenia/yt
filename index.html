@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Открываю YouTube…</title>
+<style>body{font-family:-apple-system,Arial,sans-serif;text-align:center;padding:40px 20px;color:#222}
+a.b{display:inline-block;margin-top:20px;padding:16px 28px;background:#ff0000;color:#fff;border-radius:12px;text-decoration:none;font-size:18px}</style>
+</head><body>
+<p>Открываю ролик в приложении YouTube…</p>
+<a class="b" id="btn" href="#">Открыть в YouTube</a>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var v=(q.get('v')||'').replace(/[^A-Za-z0-9_-]/g,'');
+  var t=(q.get('t')||'').replace(/[^0-9]/g,'');
+  var web='https://www.youtube.com/watch?v='+v+(t?'&t='+t:'');
+  if(!v){location.replace('https://www.youtube.com/');return;}
+  var ua=navigator.userAgent||'';
+  var app;
+  if(/android/i.test(ua)){
+    app='intent://www.youtube.com/watch?v='+v+(t?'&t='+t:'')+'#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url='+encodeURIComponent(web)+';end';
+  }else if(/iphone|ipad|ipod/i.test(ua)){
+    app='youtube://www.youtube.com/watch?v='+v+(t?'&t='+t:'');
+    setTimeout(function(){location.replace(web);},2000);
+  }else{app=web;}
+  document.getElementById('btn').href=app;
+  location.href=app;
+})();
+</script></body></html>
